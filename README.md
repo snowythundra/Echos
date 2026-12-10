@@ -76,15 +76,12 @@ Seus amigos criam as próprias contas em “Criar conta”.
 
 ## Login de administrador (inicial)
 
-| Campo | Valor |
-|---|---|
-| Usuário | `admin` |
-| Senha | `admin123` |
+A conta de admin é criada na primeira execução com o usuário/senha que você
+definir nas variáveis de ambiente `ADMIN_USER` / `ADMIN_PASS` — **não coloque
+a senha aqui no README nem no GitHub.**
 
-> 🔴 **TROQUE ESSA SENHA assim que entrar!** Clique no seu nome no canto inferior
-> esquerdo → ícone da chave (🔑) → digite a senha atual e a nova. Ou, antes de iniciar
-> o servidor pela primeira vez, defina as variáveis de ambiente `ADMIN_USER` e
-> `ADMIN_PASS` para criar o admin com outro usuário/senha.
+> 🔴 **Troque a senha assim que entrar!** Clique no seu nome no canto inferior
+> esquerdo → ícone da chave (🔑) → digite a senha atual e a nova.
 
 Seus amigos entram em **“Criar conta”** na tela de login — não precisam da senha de admin.
 
@@ -109,9 +106,9 @@ Seus amigos entram em **“Criar conta”** na tela de login — não precisam d
 | Variável | Padrão | Para que serve |
 |---|---|---|
 | `PORT` | `3000` | Porta do servidor |
-| `JWT_SECRET` | segredo de desenvolvimento | Segredo dos tokens de login — **defina um valor próprio** |
-| `ADMIN_USER` | `admin` | Usuário do admin criado na primeira execução |
-| `ADMIN_PASS` | `admin123` | Senha do admin criado na primeira execução |
+| `JWT_SECRET` | *(definir antes de iniciar)* | Segredo dos tokens de login — **defina um valor próprio e secreto** |
+| `ADMIN_USER` | *(definir antes de iniciar)* | Usuário do admin criado na primeira execução |
+| `ADMIN_PASS` | *(definir antes de iniciar)* | Senha do admin criado na primeira execução |
 
 Exemplo no Windows (PowerShell):
 ```powershell
