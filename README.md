@@ -77,11 +77,8 @@ Seus amigos criam as próprias contas em “Criar conta”.
 ## Login de administrador (inicial)
 
 A conta de admin é criada na primeira execução com o usuário/senha que você
-definir nas variáveis de ambiente `ADMIN_USER` / `ADMIN_PASS` — **não coloque
-a senha aqui no README nem no GitHub.**
+definir nas variáveis de ambiente `ADMIN_USER` / `ADMIN_PASS` — 
 
-> 🔴 **Troque a senha assim que entrar!** Clique no seu nome no canto inferior
-> esquerdo → ícone da chave (🔑) → digite a senha atual e a nova.
 
 Seus amigos entram em **“Criar conta”** na tela de login — não precisam da senha de admin.
 
