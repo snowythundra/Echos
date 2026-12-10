@@ -1,0 +1,1 @@
+{"dependencies":{"bcryptjs":"^2.4.3","express":"^4.21.2","jsonwebtoken":"^9.0.2","socket.io":"^4.8.1"},"description":"Echos — site de chamadas de voz estilo Discord, auto-hospedável (Node.js + Express + Socket.io + SQLite)","engines":{"node":">=22.5"},"main":"server.js","name":"echos","scripts":{"start":"node server.js"},"version":"1.0.0"}

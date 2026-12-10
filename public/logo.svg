@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Echos — vidro estilhaçado pela voz">
+  <defs>
+    <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0e7ff" stop-opacity="0.85"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glass2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="glass3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c4b5fd" stop-opacity="0.7"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="glass4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5f3ff" stop-opacity="0.95"/><stop offset="1" stop-color="#818cf8" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ondas de som quebrando o vidro -->
+  <g fill="none" stroke="#a78bfa" stroke-linecap="round">
+    <path d="M92 38 Q104 60 92 82" stroke-width="3" opacity="0.9"/>
+    <path d="M100 30 Q114 60 100 90" stroke-width="2.5" opacity="0.55"/>
+    <path d="M84 48 Q90 60 84 72" stroke-width="2" stroke="#e0e7ff" opacity="0.8"/>
+  </g>
+
+  <!-- vidro rachado: painel principal quebrado a partir do impacto -->
+  <g stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cacos grandes e pontudos, irregulares -->
+    <polygon points="56,12 72,28 58,44 44,26" fill="url(#glass1)"/>
+    <polygon points="72,28 96,22 88,44 58,44" fill="url(#glass2)"/>
+    <polygon points="44,26 58,44 48,62 28,48" fill="url(#glass3)"/>
+    <polygon points="58,44 88,44 84,66 62,70" fill="url(#glass4)"/>
+    <polygon points="28,48 48,62 38,84 16,68" fill="url(#glass2)"/>
+    <polygon points="48,62 62,70 56,92 38,84" fill="url(#glass1)"/>
+    <polygon points="62,70 84,66 92,88 68,98" fill="url(#glass3)"/>
+    <polygon points="56,92 68,98 60,112 46,102" fill="url(#glass2)"/>
+    <polygon points="84,66 104,58 100,80 92,88" fill="url(#glass4)"/>
+  </g>
+
+  <!-- rachaduras saindo do ponto de impacto -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.95">
+    <path d="M60 52 L58 30 L66 16"/>
+    <path d="M60 52 L82 36 L96 24"/>
+    <path d="M60 52 L36 40 L22 52"/>
+    <path d="M60 52 L48 76 L42 96"/>
+    <path d="M60 52 L78 74 L88 92"/>
+    <path d="M60 52 L60 44"/>
+  </g>
+  <!-- rachaduras finas secundárias -->
+  <g fill="none" stroke="#e0e7ff" stroke-width="0.8" opacity="0.7">
+    <path d="M52 38 L40 44 M70 40 L78 48 M56 66 L66 72 M44 58 L34 62"/>
+  </g>
+
+  <!-- cacos pequenos voando / se soltando -->
+  <g stroke="#ffffff" stroke-width="1" stroke-linejoin="round">
+    <polygon points="10,30 18,34 12,42" fill="url(#glass2)"/>
+    <polygon points="102,18 110,24 104,32" fill="url(#glass1)"/>
+    <polygon points="14,92 24,90 20,100" fill="url(#glass3)"/>
+    <polygon points="96,102 104,106 98,112" fill="url(#glass2)"/>
+    <polygon points="30,108 38,112 32,116" fill="url(#glass4)" opacity="0.9"/>
+  </g>
+
+  <!-- ponto de impacto + brilhos -->
+  <g fill="#ffffff">
+    <circle cx="60" cy="52" r="3.2"/>
+    <circle cx="60" cy="52" r="6" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.6"/>
+    <circle cx="50" cy="22" r="1.6" opacity="0.9"/>
+    <circle cx="88" cy="56" r="1.5" opacity="0.9"/>
+    <circle cx="44" cy="76" r="1.4" opacity="0.9"/>
+  </g>
+  <!-- brilho cortando um caco -->
+  <path d="M48 18 L66 34 L58 40 L42 26 Z" fill="#ffffff" opacity="0.55"/>
+</svg>

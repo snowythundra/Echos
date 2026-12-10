@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echos — Comunidade criativa</title>
+<link rel="stylesheet" href="style.css">
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<!-- ============ TELA DE LOGIN / CADASTRO ============ -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="logo.svg" alt="Echos — cacos de vidro quebrados pela voz" class="logo-img"></div>
+    <h1>Echos</h1>
+    <p class="auth-sub">Um espaço para conversar, criar e trocar ideias.</p>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="auth-tab active" type="button">Entrar</button>
+      <button id="tab-register" class="auth-tab" type="button">Criar conta</button>
+    </div>
+
+    <form id="auth-form">
+      <label>Nome de usuário
+        <input id="auth-username" type="text" placeholder="ex: snowy" autocomplete="username" required>
+      </label>
+      <label id="display-name-field" class="hidden">Nome de exibição
+        <input id="auth-display-name" type="text" placeholder="ex: Snowy">
+      </label>
+      <label>Senha
+        <input id="auth-password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </label>
+      <p id="auth-error" class="auth-error hidden"></p>
+      <button class="btn-primary" type="submit">Entrar no Echos</button>
+    </form>
+
+    <p class="auth-hint">👑 <b>Conta de administrador inicial:</b> usuário <code>admin</code> · senha <code>admin123</code><br>
+    Troque essa senha assim que entrar (clique no seu nome → “Trocar senha”).</p>
+    <p class="auth-hint small">Seus amigos criam a própria conta em “Criar conta”. Tudo fica salvo no banco do seu PC.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app hidden">
+
+  <!-- Barra de servidores no TOPO (horizontal) -->
+  <header class="server-bar">
+    <div id="server-list" class="server-list"></div>
+    <button id="add-server-btn" class="server-add" title="Criar servidor (admin)">+</button>
+    <div class="server-bar-right">
+      <span id="current-server-desc" class="server-desc"></span>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- Sidebar esquerda: canais -->
+    <aside class="sidebar">
+      <div class="server-header">
+        <div>
+          <h2 id="server-name">Echos</h2>
+          <span class="server-tag">Comunidade criativa</span>
+        </div>
+        <button id="edit-server-btn" class="icon-btn hidden" title="Editar nome do servidor (admin)">✏️</button>
+      </div>
+
+      <div class="channel-group">
+        <div class="channel-group-head">
+          <span>CANAIS DE TEXTO</span>
+          <button id="add-text-channel" class="icon-btn hidden" title="Criar canal de texto (admin)">＋</button>
+        </div>
+        <div id="text-channels"></div>
+      </div>
+
+      <div class="channel-group">
+        <div class="channel-group-head">
+          <span>CANAIS DE VOZ</span>
+          <button id="add-voice-channel" class="icon-btn hidden" title="Criar canal de voz (admin)">＋</button>
+        </div>
+        <div id="voice-channels"></div>
+      </div>
+
+      <!-- Painel da chamada de voz ativa (mini barra, como no Discord) -->
+      <div id="voice-panel" class="voice-panel hidden">
+        <div class="voice-panel-head" id="voice-panel-head" title="Ver chamada">
+          <span class="voice-live-dot"></span>
+          <b id="voice-panel-name">Voz conectada</b>
+          <span id="voice-timer" class="voice-timer">00:00</span>
+        </div>
+        <div id="voice-participants" class="voice-participants"></div>
+        <div class="voice-controls">
+          <button id="btn-mute" class="voice-btn" title="Mutar microfone">🎙️</button>
+          <button id="btn-deafen" class="voice-btn" title="Silenciar áudio">🔊</button>
+          <button id="btn-camera" class="voice-btn" title="Ligar câmera">📹</button>
+          <button id="btn-share-screen" class="voice-btn" title="Compartilhar tela">🖥️</button>
+          <button id="btn-leave-voice" class="voice-btn danger" title="Sair da chamada">📞</button>
+        </div>
+        <button id="btn-view-call" class="btn-view-call" type="button">Ver chamada ⤢</button>
+      </div>
+
+      <!-- Usuário atual -->
+      <div class="user-card">
+        <div class="avatar" id="me-avatar">N</div>
+        <div class="user-info">
+          <b id="me-name">—</b>
+          <span id="me-status">Disponível</span>
+        </div>
+        <button id="btn-change-password" class="icon-btn" title="Trocar senha">🔑</button>
+        <button id="btn-logout" class="icon-btn" title="Sair">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Centro: chat -->
+    <section class="chat" id="chat-view">
+      <header class="chat-header">
+        <span class="hash">#</span>
+        <div>
+          <h2 id="channel-name">geral</h2>
+          <span class="channel-desc">O ponto de encontro da comunidade</span>
+        </div>
+        <div class="chat-header-icons">
+          <button class="icon-btn" title="Notificações">🔔</button>
+          <button class="icon-btn" title="Fixados">📌</button>
+          <button class="icon-btn" id="btn-toggle-members" title="Membros">👥</button>
+        </div>
+      </header>
+
+      <div id="welcome-banner" class="welcome-banner">
+        <div>
+          <span class="welcome-tag">✦ CANAL DE ENCONTRO</span>
+          <h2>Boas-vindas ao Echos!</h2>
+          <p>Um espaço para conversar, criar e trocar ideias.</p>
+        </div>
+        <div class="welcome-planet"><img src="logo.svg" alt="Echos — cacos de vidro quebrados pela voz" class="logo-img large"></div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <button class="icon-btn" title="Anexar">＋</button>
+        <input id="message-input" type="text" placeholder="Enviar mensagem em #geral" autocomplete="off">
+        <button id="send-btn" class="icon-btn" title="Enviar">➤</button>
+      </div>
+      <p id="typing-hint" class="typing-hint"></p>
+    </section>
+
+    <!-- Centro: tela da chamada (estilo Discord — a tela e as câmeras ficam aqui, não por cima do chat) -->
+    <section id="call-view" class="call-view hidden">
+      <header class="call-header">
+        <button id="btn-back-to-chat" class="btn-back" type="button" title="Voltar pro chat">← Voltar pro chat</button>
+        <div class="call-title">
+          <span class="call-live-dot"></span>
+          <h2 id="call-channel-name">Sala de encontro</h2>
+          <span id="call-participant-count" class="call-count"></span>
+        </div>
+        <span id="call-timer" class="call-timer">00:00</span>
+      </header>
+
+      <div id="camera-grid" class="camera-grid">
+        <div id="screen-share-stage" class="screen-share-stage screen-tile hidden">
+          <div class="screen-share-head">
+            <span>🖥️ <b id="screen-share-label">Tela compartilhada</b></span>
+            <button id="btn-stop-viewing-screen" class="icon-btn" title="Fechar visualização">✕</button>
+          </div>
+          <video id="screen-video" autoplay playsinline></video>
+        </div>
+        <div class="camera-empty">Ninguém com câmera ligada.<br>Clica em 📹 pra ligar a sua.</div>
+      </div>
+
+      <div class="call-controls">
+        <button id="btn-call-mute" class="voice-btn" title="Mutar microfone">🎙️</button>
+        <button id="btn-call-deafen" class="voice-btn" title="Silenciar áudio">🔊</button>
+        <button id="btn-call-camera" class="voice-btn" title="Ligar câmera">📹</button>
+        <button id="btn-call-share-screen" class="voice-btn" title="Compartilhar tela">🖥️</button>
+        <button id="btn-call-leave" class="voice-btn danger" title="Sair da chamada">📞</button>
+      </div>
+    </section>
+
+    <!-- Direita: membros -->
+    <aside id="members-panel" class="members">
+      <div class="members-head">👥 Membros <span id="members-count" class="members-count">0</span></div>
+      <div id="members-list"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- Áudios remotos da chamada (invisíveis, só tocam o som) -->
+<div id="remote-audios" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
